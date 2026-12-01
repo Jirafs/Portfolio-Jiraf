@@ -1,4 +1,4 @@
-import { projectUrl, publishableKey, openRegistration } from './auth-config.js';
+import { projectUrl, publishableKey, openRegistration } from './auth-config.js?v=3';
 
 const container = document.querySelector('[data-account-panel]');
 const message = container.querySelector('[role="status"]');
@@ -97,7 +97,7 @@ async function activate(user) {
   studentProgress.useAccount(userId);
   updateControls(user);
   if (!user) {
-    report('Войдите, чтобы сохранять результаты. Пока вход доступен для выданных учётных записей.');
+    report('Войдите, чтобы сохранять результаты. Если аккаунта ещё нет, зарегистрируйтесь и подтвердите почту.');
     return;
   }
   report('Синхронизация прогресса…');
@@ -160,7 +160,7 @@ async function connect() {
   if (!projectUrl || !publishableKey) return;
   container.hidden = false;
   const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm');
-  client = createClient(projectUrl, publishableKey, openRegistration);
+  client = createClient(projectUrl, publishableKey);
   login.addEventListener('submit', event => submit(event, data => client.auth.signInWithPassword({
     email: data.get('email').trim(), password: data.get('password'),
   })));
